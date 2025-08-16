@@ -3,6 +3,7 @@ import pandas as pd
 import os
 from decimal import ROUND_UP, Decimal, ROUND_HALF_UP
 import math
+import streamlit.components.v1 as components
 
 # 初始化 session_state 中的 DataFrame（只執行一次）
 if 'df' not in st.session_state:
@@ -1020,26 +1021,36 @@ html_with_style = f"""
     .table {{
         width: 100%; /* auto */
         border-collapse: collapse;
+        border: none !important;
         margin: 0px auto;
         table-layout: auto; /* flex auto fixed*/
         color: black;
-        font-size: 14px;
+        font-size: 14px;        
+        font-family: "Source Sans", sans-serif;
+    }}
+
+    /* 不要顯示格線 */
+    td {{
+        border: none !important;
     }}
 
     /* 列印時用字體大小 */
     @media print {{
+
         .table {{
             width: 100%; /* auto */
             border-collapse: collapse;
             margin: 0px auto;
             table-layout: auto; /* flex auto fixed*/
             color: black;
-            font-size: 10.7px;
+            /* font-size: 11.5px; (由 javascript 設定)*/
+            font-family: "Source Sans", sans-serif;
         }}
 
+        
         /* 檢查列印的元素 F12 */
         * {{
-            outline: 1px dashed red;
+            /* outline: 1px dashed red; */
         }}
 
         /* 徹底隱藏不需要列印的元素 */
@@ -1345,16 +1356,35 @@ html_with_style = f"""
 </style>
 
 <div class="A4paper-container">
-    <div style="width:100%; font-size: 10px; color: gray;text-align: right; padding: 0px 5px;">
+    <div style="width:100%; font-size: 10px; color: gray;text-align: right; padding: 3px 0px ;">
         一般建築及危險老舊房屋重建獎勵容積量體評估表
     </div>
     {modified_nowrap_html}
-    <div style="width:100%; font-size: 10px; color: gray;text-align: left; padding: 0px 5px;">
+    <div style="width:100%; font-size: 10px; color: gray;text-align: left; padding: 3px 5px;">
         提醒：危險及老舊房屋重建獎勵計畫於116年5月31日後停止接受申請， 解鑑華建築師 114-8-13 發布
     </div>
 </div>
+
+<!-- 針對不同瀏覽器設定列印字體大小 -->
+<script>
+    const ua = navigator.userAgent;
+    let style = document.createElement("style");
+
+    if (ua.includes("Chrome")) {{
+        style.innerHTML = "@media print {{ .table {{ font-size: 12px !important; }} }}";
+    }} else if (ua.includes("Firefox")) {{
+        style.innerHTML = "@media print {{ .table {{ font-size: 13px !important; }} .A4paper-container {{transform: scaleY(0.99); transform-origin: top;}} }}";
+    }} else {{
+        style.innerHTML = "@media print {{ .table {{ font-size: 12px !important; }} }}";
+    }}
+
+    document.head.appendChild(style);
+</script>
+
 """
 
 # 顯示在 Streamlit
 
-st.markdown(html_with_style, unsafe_allow_html=True)
+# st.markdown(html_with_style, unsafe_allow_html=True) # edge 與 chrome 有分頁與空白頁問題
+
+components.html(html_with_style, height=1250) # 只有空白頁問題
