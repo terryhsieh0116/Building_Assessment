@@ -975,6 +975,7 @@ merge_instructions = [
     {'row': 1, 'start_col': 2, 'end_col': 7},  
     {'row': 2, 'start_col': 2, 'end_col': 7}, 
     {'row': 3, 'start_col': 2, 'end_col': 7},
+    {'row': 6, 'start_col': 2, 'end_col': 3},
     {'row': 40, 'start_col': 6, 'end_col': 7},
     {'row': 42, 'start_col': 4, 'end_col': 5},
     {'row': 43, 'start_col': 4, 'end_col': 5},
@@ -1015,8 +1016,8 @@ modified_nowrap_html = str(soup)
 
 # 添加 CSS 樣式(表頭 th 已在 pd 輸出時 header=False 刪除了，又回復了，合併儲存格 Row 會少 1)
 html_with_style = f"""
-<style>
-
+<style>    
+    
     /* 表格預設值 */
     .table {{
         width: 100%; /* auto */
@@ -1076,7 +1077,8 @@ html_with_style = f"""
     .table tr:nth-child(3) td:nth-child(3),
     .table tr:nth-child(4) td:nth-child(3),
     .table tr:nth-child(7) td:nth-child(3),
-    .table tr:nth-child(7) td:nth-child(5),
+    .table tr:nth-child(7) td:nth-child(4),
+    .table tr:nth-child(7) td:nth-child(6),
     .table tr:nth-child(8) td:nth-child(5),
     .table tr:nth-child(9) td:nth-child(5),
     .table tr:nth-child(43) td:nth-child(5),
@@ -1091,6 +1093,8 @@ html_with_style = f"""
         text-align: left;
     }}
 
+    .table tr:nth-child(7) td:nth-child(5),
+    .table tr:nth-child(7) td:nth-child(7),
     .table tr:nth-child(12) td:nth-child(7),
     .table tr:nth-child(13) td:nth-child(7),
     .table tr:nth-child(14) td:nth-child(7),
@@ -1286,7 +1290,7 @@ html_with_style = f"""
     /* (右框線) */
     .table tbody tr:nth-child(5) td:nth-child(8),
     .table tbody tr:nth-child(6) td:nth-child(8),
-    .table tbody tr:nth-child(7) td:nth-child(8),
+    .table tbody tr:nth-child(7) td:nth-child(7),
     .table tbody tr:nth-child(8) td:nth-child(8),
     .table tbody tr:nth-child(9) td:nth-child(8),
     .table tbody tr:nth-child(24) td:nth-child(8),
@@ -1303,8 +1307,8 @@ html_with_style = f"""
         border-right: 2px solid #B0BEC5 !important;
     }}
     /* (上框線) */
+    .table tbody tr:nth-child(7) td:nth-child(4),
     .table tbody tr:nth-child(7) td:nth-child(5),
-    .table tbody tr:nth-child(7) td:nth-child(6),
     .table tbody tr:nth-child(44) td:nth-child(1),
     .table tbody tr:nth-child(44) td:nth-child(2),
     .table tbody tr:nth-child(44) td:nth-child(3),
@@ -1335,7 +1339,7 @@ html_with_style = f"""
     /* (左框線) */
     .table tbody tr:nth-child(5) td:nth-child(7),
     .table tbody tr:nth-child(6) td:nth-child(7),
-    .table tbody tr:nth-child(7) td:nth-child(5),
+    .table tbody tr:nth-child(7) td:nth-child(4),
     .table tbody tr:nth-child(8) td:nth-child(5),
     .table tbody tr:nth-child(9) td:nth-child(5),
     .table tbody tr:nth-child(53) td:nth-child(5),
@@ -1387,4 +1391,4 @@ html_with_style = f"""
 
 # st.markdown(html_with_style, unsafe_allow_html=True) # edge 與 chrome 有分頁與空白頁問題
 
-components.html(html_with_style, height=1250) # 只有空白頁問題
+components.html(html_with_style, height=1300) # 只有空白頁問題
